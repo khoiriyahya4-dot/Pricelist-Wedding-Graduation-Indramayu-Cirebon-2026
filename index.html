@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q.Taro Pixel | Fotografi & Videografi Indramayu – Cirebon</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif Editorial) & Plus Jakarta Sans (Clean Sans-Serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. DESIGN TOKENS & RESET (Palet Sage Editorial)
+           ========================================================= */
+        :root {
+            --bg-primary: #F4F6F3;
+            --bg-secondary: #E9EFEA;
+            --surface: #FFFFFF;
+            --accent-sage: #6B8272;
+            --accent-sage-dark: #54695A;
+            --accent-sage-light: #DCE4DE;
+            --text-dark: #1F2622;
+            --text-muted: #5A665E;
+            --border-subtle: #D6DFD8;
+            
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            
+            --shadow-soft: 0 12px 32px -12px rgba(31, 38, 34, 0.08);
+            --shadow-card: 0 20px 40px -15px rgba(31, 38, 34, 0.12);
+            --transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            font-size: 16px;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* =========================================================
+           2. TYPOGRAPHY & UTILITY CLASSES
+           ========================================================= */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 96px 0;
+        }
+
+        .bg-alt {
+            background-color: var(--bg-secondary);
+        }
+
+        .serif {
+            font-family: var(--font-serif);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--accent-sage);
+            margin-bottom: 14px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background-color: var(--accent-sage);
+            display: inline-block;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 56px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.25rem, 4vw, 3.25rem);
+            font-weight: 500;
+            line-height: 1.15;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 26px;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-sage);
+            color: #FFFFFF;
+            border: 1px solid var(--accent-sage);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-sage-dark);
+            border-color: var(--accent-sage-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -8px rgba(107, 130, 114, 0.45);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-dark);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-sage);
+            color: var(--accent-sage-dark);
+            background-color: rgba(107, 130, 114, 0.06);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.8125rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* =========================================================
+           3. STICKY NAVBAR
+           ========================================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(244, 246, 243, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(244, 246, 243, 0.96);
+            box-shadow: 0 4px 20px rgba(31, 38, 34, 0.05);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 78px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.05;
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--text-dark);
+        }
+
+        .brand-sub {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-sage);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 1.5px;
+            background-color: var(--accent-sage);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-dark);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--accent-sage);
+            color: var(--accent-sage);
+            background-color: var(--surface);
+        }
+
+        .hamburger {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+        }
+
+        /* Mobile Drawer */
+        .mobile-menu {
+            display: none;
+            background-color: var(--bg-primary);
+            border-top: 1px solid var(--border-subtle);
+            padding: 20px 24px 28px;
+        }
+
+        .mobile-menu.open {
+            display: block;
+            animation: slideDown 0.25s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .mobile-menu ul {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .mobile-menu a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            display: block;
+            padding: 4px 0;
+        }
+
+        .mobile-menu-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* =========================================================
+           4. HERO SECTION (Editorial + Stacked Photo Collage)
+           ========================================================= */
+        .hero {
+            padding: 64px 0 96px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 56px;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.75rem, 5.2vw, 4.35rem);
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            color: var(--text-dark);
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 em {
+            font-style: italic;
+            color: var(--accent-sage);
+            font-weight: 400;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 36px;
+        }
+
+        .hero-cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 44px;
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 32px;
+            padding-top: 28px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .hero-meta-item strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.1;
+        }
+
+        .hero-meta-item span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+
+        /* Stacked Card Collage */
+        .hero-collage {
+            position: relative;
+            height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .collage-card {
+            position: absolute;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background-color: var(--surface);
+            padding: 10px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition);
+        }
+
+        .collage-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .collage-card-back {
+            width: 280px;
+            height: 360px;
+            right: 12px;
+            top: 20px;
+            transform: rotate(6deg);
+            z-index: 1;
+            opacity: 0.92;
+        }
+
+        .collage-card-main {
+            width: 310px;
+            height: 410px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-55%, -50%) rotate(-3deg);
+            z-index: 3;
+        }
+
+        .collage-card-front {
+            width: 210px;
+            height: 250px;
+            left: 0;
+            bottom: 18px;
+            transform: rotate(-8deg);
+            z-index: 4;
+        }
+
+        .collage-card:hover {
+            transform: translate(-55%, -52%) rotate(0deg) scale(1.02);
+            z-index: 5;
+        }
+
+        .collage-card-back:hover {
+            transform: rotate(2deg) scale(1.03);
+        }
+
+        .collage-card-front:hover {
+            transform: rotate(-2deg) scale(1.04);
+        }
+
+        .collage-badge {
+            position: absolute;
+            right: 24px;
+            bottom: 36px;
+            z-index: 6;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 12px 18px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .collage-badge-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--accent-sage);
+        }
+
+        .collage-badge small {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .collage-badge strong {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+        }
+
+        /* =========================================================
+           5. PORTFOLIO GALLERY & FILTER
+           ========================================================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            padding: 10px 22px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background-color: var(--surface);
+            border: 1px solid var(--border-subtle);
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-sage);
+            color: var(--text-dark);
+        }
+
+        .filter-btn.active {
+            background-color: var(--accent-sage);
+            border-color: var(--accent-sage);
+            color: #FFFFFF;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            group: true;
+        }
+
+        .gallery-item.hidden {
+            display: none;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(31, 38, 34, 0.78) 0%, rgba(31, 38, 34, 0.05) 55%, transparent 100%);
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+            color: #FFFFFF;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-tag {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--accent-sage-light);
+            margin-bottom: 4px;
+        }
+
+        .gallery-overlay h3 {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            font-weight: 500;
+        }
+
+        /* =========================================================
+           6. PRICELIST TABS & CARDS (Wedding & Graduation)
+           ========================================================= */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--surface);
+            padding: 6px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-subtle);
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto 48px;
+        }
+
+        .tab-btn {
+            padding: 11px 24px;
+            border-radius: var(--radius-full);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent-sage);
+            color: #FFFFFF;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .price-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .price-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-soft);
+            border-color: var(--accent-sage);
+        }
+
+        .price-card.featured {
+            border-color: var(--accent-sage);
+            box-shadow: var(--shadow-soft);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAF8 100%);
+        }
+
+        .badge-best {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background-color: var(--accent-sage);
+            color: #FFFFFF;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 14px;
+            border-radius: var(--radius-full);
+        }
+
+        .price-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            line-height: 1.25;
+            margin-bottom: 10px;
+        }
+
+        .price-amount {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--accent-sage-dark);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .price-amount-dual {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .price-row span {
+            color: var(--text-muted);
+        }
+
+        .price-row strong {
+            color: var(--accent-sage-dark);
+            font-weight: 700;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 28px;
+            flex-grow: 1;
+        }
+
+        .feature-list li {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.5;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--accent-sage);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Compact List Grid (Videography & Extras) */
+        .compact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .compact-item {
+            background-color: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: var(--transition);
+        }
+
+        .compact-item:hover {
+            border-color: var(--accent-sage);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .compact-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .compact-item p {
+            font-size: 0.85rem;
+            color: var(--accent-sage-dark);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .note-box {
+            margin-top: 36px;
+            padding: 18px 24px;
+            border-radius: var(--radius-md);
+            background-color: rgba(107, 130, 114, 0.08);
+            border: 1px dashed var(--accent-sage);
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-dark);
+        }
+
+        .extras-subtitle {
+            font-family: var(--font-serif);
+            font-size: 1.9rem;
+            text-align: center;
+            margin: 56px 0 28px;
+            color: var(--text-dark);
+        }
+
+        /* =========================================================
+           7. SYARAT & KETENTUAN
+           ========================================================= */
+        .terms-card {
+            max-width: 820px;
+            margin: 0 auto;
+            background-color: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .terms-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .terms-list li {
+            display: flex;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--bg-secondary);
+        }
+
+        .terms-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .terms-num {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background-color: var(--bg-secondary);
+            color: var(--accent-sage-dark);
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .terms-list strong {
+            color: var(--text-dark);
+        }
+
+        /* =========================================================
+           8. FOOTER & KONTAK
+           ========================================================= */
+        .footer {
+            background-color: #1F2622;
+            color: #E9EFEA;
+            padding: 80px 0 36px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 48px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(214, 223, 216, 0.16);
+        }
+
+        .footer .brand-title {
+            color: #FFFFFF;
+            font-size: 2rem;
+        }
+
+        .footer .brand-sub {
+            color: #A3B5A8;
+        }
+
+        .footer-desc {
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: #B8C4BC;
+            max-width: 380px;
+        }
+
+        .footer h4 {
+            font-family: var(--font-serif);
+            font-size: 1.35rem;
+            color: #FFFFFF;
+            margin-bottom: 18px;
+        }
+
+        .footer-contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: #C7D2CB;
+        }
+
+        .footer-contact-list a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 28px;
+            font-size: 0.8rem;
+            color: #96A49B;
+        }
+
+        /* =========================================================
+           9. LIGHTBOX MODAL
+           ========================================================= */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background-color: rgba(20, 26, 22, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox.open {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .lightbox-content img {
+            max-height: 78vh;
+            margin: 0 auto;
+            border-radius: var(--radius-md);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+        }
+
+        .lightbox-caption {
+            margin-top: 16px;
+            color: #E9EFEA;
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+        }
+
+        .lightbox-close,
+        .lightbox-prev,
+        .lightbox-next {
+            position: fixed;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover,
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: var(--accent-sage);
+        }
+
+        .lightbox-close { top: 24px; right: 24px; }
+        .lightbox-prev { left: 24px; top: 50%; transform: translateY(-50%); }
+        .lightbox-next { right: 24px; top: 50%; transform: translateY(-50%); }
+
+        /* =========================================================
+           10. RESPONSIVE BREAKPOINTS
+           ========================================================= */
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+            .hamburger { display: inline-flex; }
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 48px;
+            }
+            .hero-content p { margin: 0 auto 32px; }
+            .hero-cta, .hero-meta { justify-content: center; }
+            .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 680px) {
+            .section-padding { padding: 72px 0; }
+            .nav-actions .btn { display: none; }
+            .hero { padding: 40px 0 72px; }
+            .hero-collage { height: 390px; }
+            .collage-card-main { width: 240px; height: 320px; }
+            .collage-card-back { width: 200px; height: 270px; right: 0; }
+            .collage-card-front { width: 150px; height: 185px; bottom: 10px; }
+            .collage-badge { right: 8px; bottom: 12px; padding: 10px 12px; }
+            .pricing-grid,
+            .compact-grid,
+            .gallery-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .terms-card { padding: 28px 20px; }
+            .lightbox-prev { left: 12px; }
+            .lightbox-next { right: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         1. STICKY NAVBAR
+         ========================================================= -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="brand" aria-label="Q.Taro Pixel Home">
+                <span class="brand-title">Q.Taro Pixel</span>
+                <span class="brand-sub">Indramayu – Cirebon</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Menu Utama">
+                <a href="#home">Home</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#wedding">Wedding</a>
+                <a href="#graduation">Graduation</a>
+                <a href="#addons">Add-ons</a>
+                <a href="#sk">S&amp;K</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="https://www.instagram.com/q.taro26/" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram @q.taro26">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20layanan%20fotografi%20dan%20videografi." target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                    Informasi Lebih Lanjut
+                </a>
+                <button class="hamburger" id="hamburgerBtn" aria-label="Buka Menu Mobile" aria-expanded="false">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="mobile-menu" id="mobileMenu">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#wedding">Wedding &amp; Event</a></li>
+                <li><a href="#graduation">Graduation</a></li>
+                <li><a href="#addons">Add-ons</a></li>
+                <li><a href="#sk">Syarat &amp; Ketentuan</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <div class="mobile-menu-actions">
+                <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut." target="_blank" rel="noopener" class="btn btn-primary btn-full">
+                    Informasi Lebih Lanjut (WA)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         2. HERO SECTION
+         ========================================================= -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="eyebrow">Q.Taro Studio • Editorial Visual</span>
+                <h1>Abadikan Setiap Momen Berharga dengan Estetika <em>Timeless</em></h1>
+                <p>Layanan fotografi &amp; videografi Wedding, Engagement, dan Graduation di area Indramayu – Cirebon. Sentuhan visual bersih, hangat, dan bercerita.</p>
+                
+                <div class="hero-cta">
+                    <a href="#portfolio" class="btn btn-outline">Lihat Portofolio</a>
+                    <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20booking%20jadwal%20foto%2Fvideo." target="_blank" rel="noopener" class="btn btn-primary">
+                        Informasi Lebih Lanjut
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <strong>Indramayu</strong>
+                        <span>&amp; Cirebon Area</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <strong>Photo &amp; Film</strong>
+                        <span>Wedding &amp; Graduation</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <strong>@q.taro26</strong>
+                        <span>Instagram Resmi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolase Foto Bergaya Kartu Bertumpuk -->
+            <div class="hero-collage">
+                <!-- Ganti path ./assets/wedding/hero-1.jpg sesuai aset lokal Anda -->
+                <div class="collage-card collage-card-back">
+                    <img src="./assets/wedding/hero-1.jpg" 
+                         alt="Prewedding Editorial Q.Taro Pixel"
+                         onerror="this.onerror=null;this.src='https://placehold.co/400x520/DCE4DE/1F2622?text=Wedding+Story';">
+                </div>
+                <div class="collage-card collage-card-main">
+                    <img src="./assets/wedding/hero-main.jpg" 
+                         alt="Akad & Resepsi Q.Taro Pixel"
+                         onerror="this.onerror=null;this.src='https://placehold.co/420x560/6B8272/FFFFFF?text=Q.Taro+Pixel';">
+                </div>
+                <!--
+                    PETUNJUK FOTO WISUDA:
+                    Salin file foto dari folder lokal:
+                    D:\01. FILE PRIBADI\15. Q.Taro PIXEL STORY. CO\WISUDA
+                    ke dalam folder relatif ./assets/wisuda/ di sebelah file index.html ini.
+                -->
+                <div class="collage-card collage-card-front">
+                    <img src="./assets/wisuda/foto-1.jpg" 
+                         alt="Graduation Portrait Q.Taro Pixel"
+                         onerror="this.onerror=null;this.src='https://placehold.co/320x380/E9EFEA/1F2622?text=Graduation';">
+                </div>
+                <div class="collage-badge">
+                    <span class="collage-badge-dot"></span>
+                    <div>
+                        <small>Booking Open</small>
+                        <strong>2025 – 2026 Season</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         3. PORTFOLIO GALLERY (Filter + Lightbox)
+         ========================================================= -->
+    <section class="section-padding bg-alt" id="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Selected Works</span>
+                <h2>Galeri Portofolio</h2>
+                <p>Kumpulan cerita visual dari momen pernikahan, lamaran, wisuda kampus Indramayu–Cirebon, dan karya sinematik Q.Taro Pixel.</p>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter Portofolio">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="wedding">Wedding</button>
+                <button class="filter-btn" data-filter="graduation">Graduation</button>
+                <button class="filter-btn" data-filter="films">Films</button>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Wedding 1 -->
+                <div class="gallery-item" data-category="wedding" data-caption="Akad & Resepsi — Indramayu">
+                    <img src="./assets/wedding/foto-1.jpg" alt="Wedding Akad & Resepsi Indramayu" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x750/6B8272/FFFFFF?text=Wedding+01';">
+                    <div class="gallery-overlay">
+                        <span class="gallery-tag">Wedding</span>
+                        <h3>Akad &amp; Resepsi</h3>
+                    </div>
+                </div>
+
+                <!-- Graduation 1 -->
+                <!--
+                    PETUNJUK: Salin foto dari
+                    D:\01. FILE PRIBADI\15. Q.Taro PIXEL STORY. CO\WISUDA
+                    ke ./assets/wisuda/foto-1.jpg
+                -->
+                <div class="gallery-item" data-category="graduation" data-caption="Graduation Session — Kampus Indramayu">
+                    <img src="./assets/wisuda/foto-1.jpg" alt="Wisuda Indramayu Q.Taro Pixel" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x750/DCE4DE/1F2622?text=Wisuda+01';">
+                    <div class="gallery-overlay">
+                        <span class="gallery-tag">Graduation</span>
+                        <h3>Solo Portrait Session</h3>
+                    </div>
+                </div>
+
+                <!-- Films 1 -->
+                <div class="gallery-item" data-category="films" data-caption="Cinematic Wedding Film — Teaser">
+                    <img src="./assets/wedding/film-1.jpg" alt="Cinematic Wedding Film Q.Taro" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x750/54695A/FFFFFF?text=Wedding+Film+01';">
+                    <div class="gallery-overlay">
+                        <span class="gallery-tag">Films</span>
+                        <h3>Cinematic Highlight</h3>
+                    </div>
+                </div>
+
+                <!-- Wedding 2 -->
+                <div class="gallery-item" data-category="wedding" data-caption="Pre-Wedding Editorial Session">
+                    <img src="./assets/wedding/foto-2.jpg" alt="Prewedding Session" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x750/879B8D/FFFFFF?text=Pre-Wedding+02';">
+                    <div class="gallery-overlay">
+                        <span class="gallery-tag">Wedding</span>
+                        <h3>Pre-Wedding Story</h3>
+                    </div>
+                </div>
+
+                <!-- Graduation 2 -->
+                <!--
+                    PETUNJUK: Salin foto dari
+                    D:\01. FILE PRIBADI\15. Q.Taro PIXEL STORY. CO\WISUDA
+                    ke ./assets/wisuda/foto-2.jpg
+                -->
+                <div class="gallery-item" data-category="graduation" data-caption="Graduation Couple — Cirebon Campus">
+                    <img src="./assets/wisuda/foto-2.jpg" alt="Wisuda Couple Cirebon" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x750/CFD9D1/1F2622?text=Wisuda+02';">
+                    <div class="gallery-overlay">
+                        <span class="gallery-tag">Graduation</span>
+                        <h3>Couple Graduation</h3>
+                    </div>
+                </div>
+
+                <!-- Graduation 3 -->
+                <!--
+                    PETUNJUK: Salin foto dari
+                    D:\01. FILE PRIBADI\15. Q.Taro PIXEL STORY. CO\WISUDA
+                    ke ./assets/wisuda/foto-3.jpg
+                -->
+                <div class="gallery-item" data-category="graduation" data-caption="Group Graduation — Up to 5 Graduates">
+                    <img src="./assets/wisuda/foto-3.jpg" alt="Wisuda Group" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x750/E9EFEA/1F2622?text=Wisuda+03';">
+                    <div class="gallery-overlay">
+                        <span class="gallery-tag">Graduation</span>
+                        <h3>Group Session</h3>
+                    </div>
+                </div>
+
+                <!-- Wedding 3 -->
+                <div class="gallery-item" data-category="wedding" data-caption="Engagement / Lamaran Intimate">
+                    <img src="./assets/wedding/foto-3.jpg" alt="Engagement Lamaran" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x750/6B8272/FFFFFF?text=Engagement+03';">
+                    <div class="gallery-overlay">
+                        <span class="gallery-tag">Wedding</span>
+                        <h3>Engagement Day</h3>
+                    </div>
+                </div>
+
+                <!-- Graduation 4 -->
+                <!--
+                    PETUNJUK: Salin foto dari
+                    D:\01. FILE PRIBADI\15. Q.Taro PIXEL STORY. CO\WISUDA
+                    ke ./assets/wisuda/foto-4.jpg
+                -->
+                <div class="gallery-item" data-category="graduation" data-caption="Editorial Graduation Portrait">
+                    <img src="./assets/wisuda/foto-4.jpg" alt="Wisuda Editorial" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x750/D6DFD8/1F2622?text=Wisuda+04';">
+                    <div class="gallery-overlay">
+                        <span class="gallery-tag">Graduation</span>
+                        <h3>Campus Memories</h3>
+                    </div>
+                </div>
+
+                <!-- Films 2 -->
+                <div class="gallery-item" data-category="films" data-caption="Cinematic Engagement Film">
+                    <img src="./assets/wedding/film-2.jpg" alt="Cinematic Engagement Film" loading="lazy"
+                         onerror="this.onerror=null;this.src='https://placehold.co/600x750/46584C/FFFFFF?text=Engagement+Film';">
+                    <div class="gallery-overlay">
+                        <span class="gallery-tag">Films</span>
+                        <h3>Engagement Film</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         4. PRICELIST WEDDING & EVENT
+         ========================================================= -->
+    <section class="section-padding" id="wedding">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Investment Guide</span>
+                <h2>Pricelist Wedding &amp; Event</h2>
+                <p>Pilih paket dokumentasi pernikahan, lamaran, pre-wedding, videografi terpisah, atau layanan tambahan sesuai kebutuhan acara Anda.</p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="tabs-nav" id="weddingTabs">
+                <button class="tab-btn active" data-tab="wedding-paket">Paket Wedding &amp; Event</button>
+                <button class="tab-btn" data-tab="wedding-video">Videografi Terpisah</button>
+                <button class="tab-btn" data-tab="addons">Wedding Extras / Add-ons</button>
+            </div>
+
+            <!-- Tab 1: Paket Wedding & Event -->
+            <div class="tab-panel active" id="wedding-paket">
+                <div class="pricing-grid">
+                    <!-- Card 1: Best Seller -->
+                    <div class="price-card featured">
+                        <span class="badge-best">Best Seller</span>
+                        <h3>Akad &amp; Resepsi<br>Photo + Video</h3>
+                        <div class="price-amount">IDR 5.500.000</div>
+                        <ul class="feature-list">
+                            <li>2 Videografer (Cinematic 3–4 menit, max 9 jam)</li>
+                            <li>2 Fotografer (Max 9 jam)</li>
+                            <li>Album Hardcover 22 halaman</li>
+                            <li>Unlimited photoshoot</li>
+                            <li>150+ edited photos</li>
+                            <li>Flashdisk 16GB</li>
+                        </ul>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Akad%20%26%20Resepsi%20Photo%20%2B%20Video%20(IDR%205.500.000)." target="_blank" rel="noopener" class="btn btn-primary btn-full">
+                            Informasi Lebih Lanjut
+                        </a>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="price-card">
+                        <h3>Akad &amp; Resepsi<br>Photo + Video</h3>
+                        <div class="price-amount">IDR 4.000.000</div>
+                        <ul class="feature-list">
+                            <li>1 Videografer (Cinematic 1–2 menit)</li>
+                            <li>1 Fotografer</li>
+                            <li>Album Magnetic</li>
+                            <li>150+ edited photos</li>
+                            <li>Flashdisk 16GB</li>
+                        </ul>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Akad%20%26%20Resepsi%20Photo%20%2B%20Video%20(IDR%204.000.000)." target="_blank" rel="noopener" class="btn btn-outline btn-full">
+                            Informasi Lebih Lanjut
+                        </a>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="price-card">
+                        <h3>Akad &amp; Resepsi<br>Photo (Hardcover)</h3>
+                        <div class="price-amount">IDR 4.000.000</div>
+                        <ul class="feature-list">
+                            <li>2 Fotografer</li>
+                            <li>Album Hardcover</li>
+                            <li>Durasi liputan max 9 jam</li>
+                        </ul>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Akad%20%26%20Resepsi%20Photo%20Hardcover%20(IDR%204.000.000)." target="_blank" rel="noopener" class="btn btn-outline btn-full">
+                            Informasi Lebih Lanjut
+                        </a>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="price-card">
+                        <h3>Akad &amp; Resepsi<br>Photo (Magnetic)</h3>
+                        <div class="price-amount">IDR 2.500.000</div>
+                        <ul class="feature-list">
+                            <li>1 Fotografer</li>
+                            <li>Album Magnetic</li>
+                            <li>Durasi liputan max 9 jam</li>
+                        </ul>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Akad%20%26%20Resepsi%20Photo%20Magnetic%20(IDR%202.500.000)." target="_blank" rel="noopener" class="btn btn-outline btn-full">
+                            Informasi Lebih Lanjut
+                        </a>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="price-card">
+                        <h3>Akad Only<br>Photo</h3>
+                        <div class="price-amount">IDR 3.000.000</div>
+                        <ul class="feature-list">
+                            <li>2 Fotografer</li>
+                            <li>Album Hardcover</li>
+                            <li>Durasi liputan max 9 jam</li>
+                        </ul>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Akad%20Only%20Photo%20(IDR%203.000.000)." target="_blank" rel="noopener" class="btn btn-outline btn-full">
+                            Informasi Lebih Lanjut
+                        </a>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="price-card">
+                        <h3>Pre-Wedding<br>Package</h3>
+                        <div class="price-amount">IDR 2.500.000</div>
+                        <ul class="feature-list">
+                            <li>2x cetak 16R + Frame</li>
+                            <li>5x cetak 5R + Frame</li>
+                            <li>100+ edited photos</li>
+                            <li>1 Videografer (Cinematic 1 menit)</li>
+                            <li>Flashdisk 16GB</li>
+                        </ul>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Pre-Wedding%20(IDR%202.500.000)." target="_blank" rel="noopener" class="btn btn-outline btn-full">
+                            Informasi Lebih Lanjut
+                        </a>
+                    </div>
+
+                    <!-- Card 7 -->
+                    <div class="price-card">
+                        <h3>Engagement /<br>Lamaran</h3>
+                        <div class="price-amount">IDR 1.500.000</div>
+                        <ul class="feature-list">
+                            <li>File Only (Softfile)</li>
+                            <li>1 Fotografer</li>
+                            <li>100+ edited photos</li>
+                            <li>Durasi liputan max 6 jam</li>
+                        </ul>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Engagement%20%2F%20Lamaran%20(IDR%201.500.000)." target="_blank" rel="noopener" class="btn btn-outline btn-full">
+                            Informasi Lebih Lanjut
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Videografi Terpisah -->
+            <div class="tab-panel" id="wedding-video">
+                <div class="compact-grid">
+                    <div class="compact-item">
+                        <div>
+                            <h4>Liputan Wedding</h4>
+                            <p>IDR 1.000.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Videografi%20Liputan%20Wedding%20(IDR%201.000.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Cinematic Engagement</h4>
+                            <p>IDR 1.300.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Videografi%20Cinematic%20Engagement%20(IDR%201.300.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Cinematic Video</h4>
+                            <p>IDR 2.000.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Videografi%20Cinematic%20Video%20(IDR%202.000.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Live Streaming</h4>
+                            <p>IDR 3.000.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20layanan%20Live%20Streaming%20(IDR%203.000.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Wedding Film</h4>
+                            <p>IDR 3.500.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20layanan%20Wedding%20Film%20(IDR%203.500.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Wedding Extras / Add-ons -->
+            <div class="tab-panel" id="addons">
+                <div class="compact-grid">
+                    <div class="compact-item">
+                        <div>
+                            <h4>Same Day Edit Cinematic</h4>
+                            <p>IDR 800.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Add-on%20Same%20Day%20Edit%20Cinematic%20(IDR%20800.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Jam Kerja Service</h4>
+                            <p>IDR 300.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Add-on%20Jam%20Kerja%20Service%20(IDR%20300.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Tambahan Videografer</h4>
+                            <p>IDR 800.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Add-on%20Videografer%20(IDR%20800.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Tambahan Fotografer</h4>
+                            <p>IDR 800.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Add-on%20Fotografer%20(IDR%20800.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Teaser Express</h4>
+                            <p>IDR 500.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Add-on%20Teaser%20Express%20(IDR%20500.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Drone Footage</h4>
+                            <p>IDR 500.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Add-on%20Drone%20Footage%20(IDR%20500.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                    <div class="compact-item">
+                        <div>
+                            <h4>Live Streaming Sederhana</h4>
+                            <p>IDR 750.000</p>
+                        </div>
+                        <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Add-on%20Live%20Streaming%20Sederhana%20(IDR%20750.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>Catatan:</strong> Belum termasuk biaya transport &amp; akomodasi untuk lokasi di luar wilayah Indramayu.
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         5. PRICELIST GRADUATION
+         ========================================================= -->
+    <section class="section-padding bg-alt" id="graduation">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Indramayu – Cirebon Campus Area</span>
+                <h2>Pricelist Graduation</h2>
+                <p>Abadikan momen kelulusan bersama orang tercinta dengan pilihan sesi bersama Q.Taro atau Team.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Budget Package -->
+                <div class="price-card featured">
+                    <span class="badge-best">Best Seller</span>
+                    <h3>Budget Package</h3>
+                    <div class="price-amount-dual">
+                        <div class="price-row">
+                            <span>By Q.Taro</span>
+                            <strong>IDR 500K</strong>
+                        </div>
+                        <div class="price-row">
+                            <span>By Team</span>
+                            <strong>IDR 450K</strong>
+                        </div>
+                    </div>
+                    <ul class="feature-list">
+                        <li>1 Graduate</li>
+                        <li>Durasi sesi 60 menit</li>
+                        <li>20 edited photos + 5 express edit</li>
+                        <li>File via Google Drive (aktif 7 hari)</li>
+                    </ul>
+                    <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Graduation%20Budget%20Package." target="_blank" rel="noopener" class="btn btn-primary btn-full">
+                        Informasi Lebih Lanjut
+                    </a>
+                </div>
+
+                <!-- Couple Package -->
+                <div class="price-card">
+                    <h3>Couple Package</h3>
+                    <div class="price-amount-dual">
+                        <div class="price-row">
+                            <span>By Q.Taro</span>
+                            <strong>IDR 800K</strong>
+                        </div>
+                        <div class="price-row">
+                            <span>By Team</span>
+                            <strong>IDR 750K</strong>
+                        </div>
+                    </div>
+                    <ul class="feature-list">
+                        <li>2 Graduates / Pasangan</li>
+                        <li>20+ edited photos + 5 express edit</li>
+                        <li>File via Google Drive (aktif 7 hari)</li>
+                    </ul>
+                    <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Graduation%20Couple%20Package." target="_blank" rel="noopener" class="btn btn-outline btn-full">
+                        Informasi Lebih Lanjut
+                    </a>
+                </div>
+
+                <!-- Group Package -->
+                <div class="price-card">
+                    <h3>Group Package</h3>
+                    <div class="price-amount-dual">
+                        <div class="price-row">
+                            <span>By Q.Taro</span>
+                            <strong>IDR 850K</strong>
+                        </div>
+                        <div class="price-row">
+                            <span>By Team</span>
+                            <strong>IDR 800K</strong>
+                        </div>
+                    </div>
+                    <ul class="feature-list">
+                        <li>Up to 5 Graduates</li>
+                        <li>20+ edited photos + 5 express edit</li>
+                        <li>File via Google Drive (aktif 7 hari)</li>
+                    </ul>
+                    <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20paket%20Graduation%20Group%20Package." target="_blank" rel="noopener" class="btn btn-outline btn-full">
+                        Informasi Lebih Lanjut
+                    </a>
+                </div>
+            </div>
+
+            <h3 class="extras-subtitle">Graduation Extras</h3>
+            <div class="compact-grid">
+                <div class="compact-item">
+                    <div>
+                        <h4>Additional Cinematic Video 90 mnt</h4>
+                        <p>IDR 300.000</p>
+                    </div>
+                    <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Graduation%20Extra%20Cinematic%20Video%20(IDR%20300.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                </div>
+                <div class="compact-item">
+                    <div>
+                        <h4>Additional Edited Photo</h4>
+                        <p>IDR 15.000 / foto</p>
+                    </div>
+                    <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Additional%20Edited%20Photo%20(IDR%2015.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                </div>
+                <div class="compact-item">
+                    <div>
+                        <h4>Additional Duration 30 mnt</h4>
+                        <p>IDR 100.000 (Budget) / IDR 150.000 (Couple &amp; Group)</p>
+                    </div>
+                    <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Additional%20Duration%2030%20mnt." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                </div>
+                <div class="compact-item">
+                    <div>
+                        <h4>Transport Luar Kampus</h4>
+                        <p>IDR 50.000</p>
+                    </div>
+                    <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20Transport%20Luar%20Kampus%20(IDR%2050.000)." target="_blank" rel="noopener" class="btn btn-outline btn-sm">Informasi Lebih Lanjut</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         6. SYARAT & KETENTUAN (Tabs Terpisah)
+         ========================================================= -->
+    <section class="section-padding" id="sk">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Terms &amp; Conditions</span>
+                <h2>Syarat &amp; Ketentuan</h2>
+                <p>Ringkasan ketentuan pemesanan layanan dokumentasi Wedding dan Graduation di Q.Taro Pixel.</p>
+            </div>
+
+            <div class="tabs-nav" id="termsTabs">
+                <button class="tab-btn active" data-tab="terms-wedding">Wedding &amp; Event</button>
+                <button class="tab-btn" data-tab="terms-graduation">Graduation</button>
+            </div>
+
+            <div class="terms-card">
+                <div class="tab-panel active" id="terms-wedding">
+                    <ul class="terms-list">
+                        <li>
+                            <span class="terms-num">1</span>
+                            <div><strong>Down Payment (DP) 30%</strong> untuk mengunci tanggal acara.</div>
+                        </li>
+                        <li>
+                            <span class="terms-num">2</span>
+                            <div><strong>Pelunasan maksimal H-5</strong> sebelum hari pelaksanaan acara.</div>
+                        </li>
+                        <li>
+                            <span class="terms-num">3</span>
+                            <div>Harga paket belum termasuk biaya <strong>transport &amp; akomodasi</strong> untuk lokasi di luar wilayah Indramayu.</div>
+                        </li>
+                        <li>
+                            <span class="terms-num">4</span>
+                            <div>Ketentuan pembatalan, reschedule, dan hak cipta mengikuti <strong>PDF Pricelist Wedding Q.Taro Pixel</strong>.</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab-panel" id="terms-graduation">
+                    <ul class="terms-list">
+                        <li>
+                            <span class="terms-num">1</span>
+                            <div><strong>Down Payment (DP) 50%</strong> untuk mengunci jadwal pemotretan wisuda.</div>
+                        </li>
+                        <li>
+                            <span class="terms-num">2</span>
+                            <div><strong>Pelunasan maksimal pada hari pelaksanaan</strong> sesi pemotretan.</div>
+                        </li>
+                        <li>
+                            <span class="terms-num">3</span>
+                            <div>Link <strong>Google Drive aktif selama 7 hari</strong> setelah file dikirimkan; mohon segera unduh dan simpan cadangan.</div>
+                        </li>
+                        <li>
+                            <span class="terms-num">4</span>
+                            <div>Ketentuan revisi, kondisi cuaca, dan keterlambatan mengikuti <strong>PDF Pricelist Graduation Q.Taro Pixel</strong>.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         7. FOOTER & KONTAK
+         ========================================================= -->
+    <footer class="footer" id="kontak">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand">
+                        <span class="brand-title">Q.Taro Pixel</span>
+                        <span class="brand-sub">Q.Taro Studio • Indramayu – Cirebon</span>
+                    </div>
+                    <p class="footer-desc">
+                        Vendor fotografi &amp; videografi editorial untuk momen Wedding, Engagement, Pre-Wedding, dan Graduation di area Indramayu – Cirebon.
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Kontak &amp; Sosial Media</h4>
+                    <ul class="footer-contact-list">
+                        <li>WhatsApp: <a href="https://wa.me/6287781724584" target="_blank" rel="noopener">087781724584</a></li>
+                        <li>Instagram: <a href="https://www.instagram.com/q.taro26/" target="_blank" rel="noopener">@q.taro26</a></li>
+                        <li>Area Layanan: Indramayu – Cirebon</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Mulai Cerita Anda</h4>
+                    <p style="font-size: 0.9rem; color: #B8C4BC; margin-bottom: 18px;">
+                        Tanyakan ketersediaan tanggal atau konsultasikan konsep acara Anda bersama tim kami.
+                    </p>
+                    <a href="https://wa.me/6287781724584?text=Halo%20Q.Taro%20Pixel%2C%20saya%20ingin%20informasi%20lebih%20lanjut%20mengenai%20ketersediaan%20jadwal." target="_blank" rel="noopener" class="btn btn-primary">
+                        Informasi Lebih Lanjut
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Q.Taro Pixel / Q.Taro Studio. All rights reserved.</span>
+                <span>Editorial Visual • Indramayu – Cirebon</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         8. LIGHTBOX MODAL
+         ========================================================= -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Preview Foto">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Foto Sebelumnya">&#10094;</button>
+        <div class="lightbox-content">
+            <img src="" alt="" id="lightboxImg">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+        <button class="lightbox-next" id="lightboxNext" aria-label="Foto Berikutnya">&#10095;</button>
+    </div>
+
+    <!-- =========================================================
+         9. JAVASCRIPT (Vanilla JS)
+         ========================================================= -->
+    <script>
+        // Navbar scroll state
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 30);
+        });
+
+        // Mobile hamburger menu
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        hamburgerBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            hamburgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburgerBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Reusable Tab Switcher
+        function initTabs(containerId) {
+            const nav = document.getElementById(containerId);
+            if (!nav) return;
+            const buttons = nav.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.dataset.tab;
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    // Hide sibling panels belonging to this tab group
+                    buttons.forEach(b => {
+                        const panel = document.getElementById(b.dataset.tab);
+                        if (panel) panel.classList.remove('active');
+                    });
+                    const targetPanel = document.getElementById(targetId);
+                    if (targetPanel) targetPanel.classList.add('active');
+                });
+            });
+        }
+        initTabs('weddingTabs');
+        initTabs('termsTabs');
+
+        // Auto-open Add-ons tab if user clicks #addons link in navbar
+        document.querySelectorAll('a[href="#addons"]').forEach(link => {
+            link.addEventListener('click', () => {
+                const addonsBtn = document.querySelector('#weddingTabs .tab-btn[data-tab="addons"]');
+                if (addonsBtn) addonsBtn.click();
+            });
+        });
+
+        // Portfolio Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                galleryItems.forEach(item => {
+                    const match = filter === 'all' || item.dataset.category === filter;
+                    item.classList.toggle('hidden', !match);
+                });
+            });
+        });
+
+        // Lightbox Preview
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxPrev = document.getElementById('lightboxPrev');
+        const lightboxNext = document.getElementById('lightboxNext');
+
+        let visibleItems = [];
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            visibleItems = galleryItems.filter(el => !el.classList.contains('hidden'));
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function updateLightbox() {
+            const item = visibleItems[currentIndex];
+            if (!item) return;
+            const img = item.querySelector('img');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightboxCaption.textContent = item.dataset.caption || '';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                visibleItems = galleryItems.filter(el => !el.classList.contains('hidden'));
+                const idx = visibleItems.indexOf(item);
+                openLightbox(idx);
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        lightboxPrev.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
+            updateLightbox();
+        });
+        lightboxNext.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentIndex = (currentIndex + 1) % visibleItems.length;
+            updateLightbox();
+        });
+
+        // Keyboard navigation for Lightbox
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') lightboxPrev.click();
+            if (e.key === 'ArrowRight') lightboxNext.click();
+        });
+    </script>
+<script>
+(function () {
+  function makePoster(judul, sub) {
+    const t = String(judul || "Q.Taro Pixel").replace(/[<>&"]/g, "");
+    const s = String(sub || "Q.Taro Pixel").replace(/[<>&"]/g, "");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+      <rect width="800" height="1000" fill="#6B8272"/>
+      <rect x="44" y="44" width="712" height="912" fill="none" stroke="#DCE4DE" stroke-opacity="0.55" stroke-width="3"/>
+      <text x="400" y="485" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,serif" font-size="46">${t}</text>
+      <text x="400" y="545" text-anchor="middle" fill="#DCE4DE" font-family="sans-serif" font-size="24">${s}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  function fillBox(el, candidates, judul, sub) {
+    if (!el) return;
+    let img = el.querySelector("img");
+    if (!img) {
+      img = document.createElement("img");
+      el.prepend(img);
+    }
+    img.style.cssText = "position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block;";
+    img.alt = judul;
+
+    let i = 0;
+    function tryNext() {
+      if (i < candidates.length) {
+        const nextSrc = candidates[i++];
+        img.src = nextSrc;
+      } else {
+        img.onerror = null;
+        img.src = makePoster(judul, sub);
+      }
+    }
+    img.onerror = tryNext;
+
+    // Jika belum ada src atau gambar gagal muat, coba kandidat file lokal
+    if (!img.getAttribute("src") || img.complete && img.naturalWidth === 0) {
+      tryNext();
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", function () {
+    // 1. Hero collage (2 kartu belakang + 1 kartu depan jika kosong)
+    fillBox(
+      document.querySelector(".collage-card-back"),
+      ["./assets/wedding/wedding-1.jpg", "./assets/wisuda/foto-1.jpg"],
+      "Q.Taro Pixel",
+      "Story"
+    );
+    fillBox(
+      document.querySelector(".collage-card-front"),
+      ["./assets/wedding/wedding-2.jpg", "./assets/wisuda/foto-2.jpg"],
+      "Booking Open",
+      "2025 - 2026"
+    );
+
+    // 2. Kartu galeri yang masih polos / belum punya foto
+    document.querySelectorAll(".gallery-item, .portfolio-card").forEach((card) => {
+      const heading = card.querySelector("h3");
+      const judul = (heading ? heading.textContent : "").trim();
+      const lower = judul.toLowerCase();
+      const img = card.querySelector("img");
+
+      if (img && img.complete && img.naturalWidth > 0) return;
+
+      if (lower.includes("wedding film")) {
+        fillBox(card, ["./assets/films/wedding-film-01.jpg", "./assets/wedding/wedding-1.jpg"], judul, "Films");
+      } else if (lower.includes("engagement")) {
+        fillBox(card, ["./assets/films/engagement-film-01.jpg", "./assets/wedding/wedding-2.jpg"], judul, "Films");
+      } else if (lower.includes("pre-wedding")) {
+        fillBox(card, ["./assets/wedding/prewedding-1.jpg", "./assets/wedding/wedding-2.jpg"], judul, "Wedding");
+      } else if (lower.includes("wedding")) {
+        fillBox(card, ["./assets/wedding/wedding-1.jpg", "./assets/wedding/wedding-2.jpg"], judul, "Wedding");
+      }
+    });
+  });
+})();
+</script></body>
+</html>
